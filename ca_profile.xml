@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<CommunityApplications>
+  <Profile>
+    Unraid Community Applications templates by **fxerkan**.
+
+    - **MyNeS (My Network Scanner)** - discovers, identifies and monitors every device on your LAN, including the Zigbee, Z-Wave, Matter and Bluetooth LE ones an IP scan cannot see. Integrates with Home Assistant.
+
+    All apps are open source (MIT). Report problems on each project's GitHub Issues page.
+  </Profile>
+  <Icon>https://raw.githubusercontent.com/fxerkan/unraid-templates/main/icon.png</Icon>
+  <WebPage>https://github.com/fxerkan/unraid-templates</WebPage>
+</CommunityApplications>
