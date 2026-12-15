@@ -1,0 +1,47 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>concealer</Name>
+  <Repository>ghcr.io/fxerkan/concealer:latest</Repository>
+  <Registry>https://github.com/fxerkan/concealer/pkgs/container/concealer</Registry>
+  <Network>bridge</Network>
+  <Shell>bash</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/fxerkan/concealer/issues</Support>
+  <Project>https://github.com/fxerkan/concealer</Project>
+  <ReadMe>https://raw.githubusercontent.com/fxerkan/concealer/main/README.md</ReadMe>
+  <License>MIT</License>
+  <Overview>
+    concealer is a local-only secret manager for API keys, tokens, database passwords and cloud
+    credentials. No cloud, no account, no telemetry.&#13;
+    &#13;
+    Secrets are encrypted at rest with well-known, audited tools (no home-grown crypto). The web UI
+    unlocks with your master password, keeps a tamper-evident audit log, and offers typed secrets,
+    scoping by tenant/project/environment, tags, risk reports and backups. The mobile app and other
+    concealer installs on your LAN can pair and sync with this vault.&#13;
+    &#13;
+    This container runs the web UI behind a LAN-only gateway that answers private-network clients only.
+  </Overview>
+  <Category>Security: Tools:Utilities</Category>
+  <ExtraSearchTerms>secrets password vault api-key token encryption mcp</ExtraSearchTerms>
+  <Requires>
+    **Create the vault once after install:** open the container's Console (or run
+    docker exec -it concealer concealer init) and choose a master password. Store the recovery codes
+    it prints somewhere else.&#13;
+    &#13;
+    Keep it on your LAN: do not port-forward it or put it behind a public reverse proxy.
+  </Requires>
+  <WebUI>http://[IP]:[PORT:8788]</WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/fxerkan/unraid-templates/main/templates/concealer.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/fxerkan/concealer/main/docs/assets/logo-512.png</Icon>
+  <Screenshot>https://raw.githubusercontent.com/fxerkan/concealer/main/docs/assets/app-secrets.png</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/fxerkan/concealer/main/docs/assets/app-risks.png</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/fxerkan/concealer/main/docs/assets/app-audit-logs.png</Screenshot>
+  <Date>2026-12-15</Date>
+  <Changes>
+### 1.2.2&#13;
+- First container image.&#13;
+- Full changelog: https://github.com/fxerkan/concealer/blob/main/CHANGELOG.md
+  </Changes>
+  <Config Name="Web UI Port" Target="8788" Default="8788" Mode="tcp" Description="Web UI (LAN gateway)." Type="Port" Display="always" Required="true" Mask="false">8788</Config>
+  <Config Name="Vault" Target="/vault" Default="/mnt/user/appdata/concealer" Mode="rw" Description="Encrypted vault, keys and audit log. Back this up." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/concealer</Config>
+</Container>

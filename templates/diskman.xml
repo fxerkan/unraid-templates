@@ -1,0 +1,42 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>DiskMan</Name>
+  <Repository>ghcr.io/fxerkan/diskman:latest</Repository>
+  <Registry>https://github.com/fxerkan/diskman/pkgs/container/diskman</Registry>
+  <Network>bridge</Network>
+  <Shell>bash</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/fxerkan/diskman/issues</Support>
+  <Project>https://github.com/fxerkan/diskman</Project>
+  <ReadMe>https://raw.githubusercontent.com/fxerkan/diskman/main/README.md</ReadMe>
+  <Overview>
+    DiskMan shows what fills your disks and helps you clean up safely.&#13;
+    &#13;
+    - Treemap, sunburst, charts and a file explorer; scans every array disk and pool in parallel, separately or merged&#13;
+    - Fast name search, duplicates (full content hash), old files, empty folders, growth over time&#13;
+    - Relationship graph of folders, file types and Docker containers&#13;
+    - Cleanup rules and suggestions, Docker prune, scheduled auto-clean&#13;
+    - Deletions go to a per-disk .Trash first and can be restored
+  </Overview>
+  <Category>Tools:Utilities Tools:System</Category>
+  <ExtraSearchTerms>disk usage space treemap duplicates cleanup storage</ExtraSearchTerms>
+  <Requires>
+    The server's root (/) is mounted at /host read-write so DiskMan can see every disk and delete what
+    you choose. Nothing is deleted without your confirmation.&#13;
+    &#13;
+    On first open, set a username and password from a LAN address.
+  </Requires>
+  <WebUI>http://[IP]:[PORT:8791]</WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/fxerkan/unraid-templates/main/templates/diskman.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/fxerkan/unraid-templates/main/icons/diskman.png</Icon>
+  <Date>2026-12-15</Date>
+  <Changes>
+### 2.0.0&#13;
+- First container image.
+  </Changes>
+  <Config Name="Web UI Port" Target="8791" Default="8791" Mode="tcp" Description="Web UI." Type="Port" Display="always" Required="true" Mask="false">8791</Config>
+  <Config Name="Host Root" Target="/host" Default="/" Mode="rw,slave" Description="The server's file system. Read-write so cleanup can delete; slave so disks mounted later appear." Type="Path" Display="always" Required="true" Mask="false">/</Config>
+  <Config Name="Appdata" Target="/config" Default="/mnt/user/appdata/diskman" Mode="rw" Description="Settings, login and scan cache." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/diskman</Config>
+  <Config Name="HOME" Target="HOME" Default="/config" Description="Where DiskMan keeps its settings. Leave as /config." Type="Variable" Display="advanced-hide" Required="true" Mask="false">/config</Config>
+  <Config Name="Docker Socket" Target="/var/run/docker.sock" Default="" Mode="rw" Description="Optional, off by default. Set to /var/run/docker.sock for the Docker tab, container graph and Docker prune. This grants control of Docker." Type="Path" Display="advanced" Required="false" Mask="false"/>
+</Container>

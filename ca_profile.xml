@@ -4,8 +4,10 @@
     Unraid Community Applications templates by **fxerkan**.
 
     - **MyNeS (My Network Scanner)** - discovers, identifies and monitors every device on your LAN, including the Zigbee, Z-Wave, Matter and Bluetooth LE ones an IP scan cannot see. Integrates with Home Assistant.
+    - **concealer** - local-only secret manager for API keys, tokens and passwords, with a web UI, audit log and LAN sync. No cloud, no account.
+    - **DiskMan** - see what fills your disks, find duplicates and old files, and clean up safely.
 
-    All apps are open source (MIT). Report problems on each project's GitHub Issues page.
+    Report problems on each project's GitHub Issues page.
   </Profile>
   <Icon>https://raw.githubusercontent.com/fxerkan/unraid-templates/main/icon.png</Icon>
   <WebPage>https://github.com/fxerkan/unraid-templates</WebPage>
