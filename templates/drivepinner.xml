@@ -1,0 +1,57 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>DrivePinner</Name>
+  <Repository>fxerkan/drivepinner:latest</Repository>
+  <Registry>https://hub.docker.com/r/fxerkan/drivepinner</Registry>
+  <Network>bridge</Network>
+  <Shell>bash</Shell>
+  <Privileged>false</Privileged>
+  <ExtraParams>--cap-add=SYS_ADMIN --stop-timeout=60</ExtraParams>
+  <Support>https://github.com/fxerkan/drivepinner/issues</Support>
+  <Project>https://github.com/fxerkan/drivepinner</Project>
+  <ReadMe>https://raw.githubusercontent.com/fxerkan/drivepinner/main/README.md</ReadMe>
+  <License>MIT</License>
+  <Overview>
+    DrivePinner mounts Google Drive, OneDrive, Dropbox, Box, pCloud, S3, WebDAV and any rclone remote as
+    folders on your server, with real "available offline" pinning.&#13;
+    &#13;
+    When a provider is unreachable, each drive switches to a read-only view of its fully downloaded files,
+    and pending uploads continue after reconnect.&#13;
+    &#13;
+    The web UI has an explorer, offline list, activity, statistics, an add-drive wizard and sync jobs.
+  </Overview>
+  <Category>Cloud: Backup:</Category>
+  <ExtraSearchTerms>rclone google-drive onedrive dropbox offline mount fuse sync</ExtraSearchTerms>
+  <Requires>
+    Needs /dev/fuse and CAP_SYS_ADMIN to mount drives inside the container. The container is not privileged.&#13;
+    &#13;
+    The Drives folder is shared back to the host (rw,shared). Keep it under /mnt/disks/, as with other
+    rclone mounts on Unraid; /mnt/user does not support shared mount propagation.&#13;
+    &#13;
+    On first open, create your DrivePinner account.
+  </Requires>
+  <WebUI>http://[IP]:[PORT:5590]</WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/fxerkan/unraid-templates/main/templates/drivepinner.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/fxerkan/drivepinner/main/assets/icon.png</Icon>
+  <Screenshot>https://raw.githubusercontent.com/fxerkan/drivepinner/main/docs/img/activity.png</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/fxerkan/drivepinner/main/docs/img/add-drive-1-provider.png</Screenshot>
+  <Screenshot>https://raw.githubusercontent.com/fxerkan/drivepinner/main/docs/img/analyze-sunburst.png</Screenshot>
+  <Date>2026-12-15</Date>
+  <Changes>
+### 0.9.9&#13;
+- The status turns red only when something needs you; other issues are retried and resolve themselves&#13;
+- Every missing offline file is downloaded automatically, with backoff retries&#13;
+- Full changelog: https://github.com/fxerkan/drivepinner/blob/main/CHANGELOG.md
+  </Changes>
+  <Config Name="Web UI Port" Target="5590" Default="5590" Mode="tcp" Description="Web UI." Type="Port" Display="always" Required="true" Mask="false">5590</Config>
+  <Config Name="Config" Target="/config" Default="/mnt/user/appdata/drivepinner/config" Mode="rw" Description="rclone.conf and DrivePinner settings, drives, pins and logs." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/drivepinner/config</Config>
+  <Config Name="Cache" Target="/cache" Default="/mnt/user/appdata/drivepinner/cache" Mode="rw" Description="rclone VFS cache, i.e. the offline copies. Size it for what you pin." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/drivepinner/cache</Config>
+  <Config Name="Drives" Target="/drives" Default="/mnt/disks/drivepinner" Mode="rw,shared" Description="Every drive as a folder, visible on the host and to other containers." Type="Path" Display="always" Required="true" Mask="false">/mnt/disks/drivepinner</Config>
+  <Config Name="FUSE" Target="/dev/fuse" Default="/dev/fuse" Description="FUSE device for the drive mounts." Type="Device" Display="advanced" Required="true" Mask="false">/dev/fuse</Config>
+  <Config Name="Username" Target="DRIVEPINNER_USER" Default="" Description="Optional. Creates the web UI account if none exists; empty = the first visit asks." Type="Variable" Display="always" Required="false" Mask="false"/>
+  <Config Name="Password" Target="DRIVEPINNER_PASSWORD" Default="" Description="Optional. Password for Username, at least 8 characters." Type="Variable" Display="always" Required="false" Mask="true"/>
+  <Config Name="Language" Target="DRIVEPINNER_LANGUAGE" Default="|en|tr" Description="Optional. en or tr for messages." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Recovery Token" Target="DRIVEPINNER_TOKEN" Default="" Description="Optional recovery/API token; empty = generated once into /config/drivepinner/web-token." Type="Variable" Display="advanced" Required="false" Mask="true"/>
+  <Config Name="Google Client ID" Target="DRIVEPINNER_GOOGLE_CLIENT_ID" Default="" Description="Optional. Your own Google Desktop-app OAuth client for new Google drives." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Google Client Secret" Target="DRIVEPINNER_GOOGLE_CLIENT_SECRET" Default="" Description="Optional. Secret for Google Client ID." Type="Variable" Display="advanced" Required="false" Mask="true"/>
+</Container>
